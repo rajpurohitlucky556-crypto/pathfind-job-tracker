@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DashboardStats from "./component/DashboardStats";
 import ApplicationForm from "./component/ApplicationForm";
 import AppList from "./component/appList";
 
 
+
 function App() {
-    const [applications, setApplications] = useState([
+    const [applications, setApplications] = useState(() => {
+          const saved= localStorage.getItem("pathfind-applications");
+          return saved ? JSON.parse(saved):
+      [
         {id: 1,
          company: "google",
          role: "front end developer",
@@ -19,11 +23,18 @@ function App() {
          status: "interview",
          date: "1/23/2026"
         },
+      ]
+    
+    });
+    useEffect(() => {
+          localStorage.setItem("pathfind-applications",
+          JSON.stringify(applications));},
+           [applications]);
 
-        
-    ]);
+    
     const [editingId, setEditingId] = useState(null);
 
+     
     function handleAddApplication(newApplication) {
           setApplications((previousApplication) => {
             return[
