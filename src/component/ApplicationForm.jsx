@@ -51,17 +51,17 @@ if (editingApplication) {
     return(
         <div>
 
-            <h2>Apllication Form</h2>
+            <h2>Application Form</h2>
            
             <input
             type="text"
-            placeholder="company"
+            placeholder="Company"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             />
             <input 
             type="text"
-            placeholder="role"
+            placeholder="Role"
             value={role}
             onChange={(e) => setRole(e.target.value)}
                      ></input>
@@ -71,8 +71,8 @@ if (editingApplication) {
        onChange={(e) => setStatus(e.target.value)}>
             
         <option value="applied">Applied</option>
-         <option value = "interview">Interviews</option>
-         <option value = "offer">offer</option>
+         <option value = "interview">interview</option>
+         <option value = "offer">Offer</option>
           <option value = "rejected">Rejected</option>
             </select>
        <input 

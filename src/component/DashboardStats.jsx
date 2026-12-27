@@ -1,9 +1,9 @@
  function DashboardStats({ applications }) {
 
  const STATS = [
-    { label: "total applications", value: applications.length },
+    { label: "Total Applications", value: applications.length },
     { label: "Applied", value: applications.filter((app)=> app.status === "applied").length,},
-    { label:"interview",value: applications.filter((app) =>  app.status === "interview").length, },
+    { label:"Interview",value: applications.filter((app) =>  app.status === "Interview").length, },
     { label: "Offer",value: applications.filter((app)=> app.status === "offer").length, },
     { label: "Reject", value:applications.filter((app) => app.status === "rejected").length, }
 ];

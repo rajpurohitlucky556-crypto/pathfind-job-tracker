@@ -70,12 +70,12 @@ function handleUpdateApplication(updatedApplication) {
       <aside className="w-full bg-slate-900 p-6 text-white md:min-h-screen md:w-64 md:shrink-0">
        
         <h1 className="text-2xl font-bold tracking-tight">Pathfind <span className="text-indigo-400">.</span></h1>
-        <p className="mt-2 text-sm text-slate-400">your career companion</p>
+        <p className="mt-2 text-sm text-slate-400">Your  Career Companion</p>
         <nav className="mt-10 space-y-2">
           <div className="rounded-lg bg-indigo-600 px-4 py-3 text-sm font-medium">
             Dashboard
             </div>
-            <div className="rounded-lg px-4 py-3 text-sm text-slate hover:bg-slate-800">
+            <div className="rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">
               Applications
             </div>
             <div className="rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">
@@ -92,7 +92,7 @@ function handleUpdateApplication(updatedApplication) {
               Dashboard
             </h2>
             <p className="mt-2 text-sm text-slate-500">
-              track and manage your job applications.
+              Track and manage your job applications.
             </p>
           </header>
           <DashboardStats applications={applications} />
