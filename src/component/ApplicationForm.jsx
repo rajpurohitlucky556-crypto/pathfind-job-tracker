@@ -4,6 +4,7 @@ const [company, setCompany] = useState("");
 const [role, setRole] = useState("");
 const [status, setStatus] = useState("applied");
 const [date, setDate] = useState("");
+const [error, setError] = useState("");
 
 useEffect(() => {
     if (editingApplication) {
@@ -20,12 +21,20 @@ useEffect(() => {
     setDate("");
 }, [editingApplication]);
 
+
+
 function handleSubmit(){
+    if (!company.trim()|| !role.trim()|| !date){
+        setError("please fill company role and date!")
+    return;
+    }
+    setError("");
    const newApplication = {
     company,
     role,
     status,
     date
+
 };
 
 if (editingApplication) {
@@ -41,7 +50,9 @@ if (editingApplication) {
 
     return(
         <div>
+
             <h2>Apllication Form</h2>
+           
             <input
             type="text"
             placeholder="company"
@@ -70,6 +81,8 @@ if (editingApplication) {
          value={date}
          onChange={(e) => setDate(e.target.value)}
        />
+        {error && <p className="text-red-500">{error}</p>}
+       
      <button onClick={handleSubmit}>
         {editingApplication ? "Update Application" : "Add Application"}
      </button>
